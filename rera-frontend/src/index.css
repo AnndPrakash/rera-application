@@ -1,0 +1,732 @@
+:root {
+  --navy: #22385c;
+  --dark-navy: #12213a;
+  --teal: #009688;
+  --cyan: #17b7c8;
+  --green: #41ad69;
+  --light-bg: #f4f8fb;
+  --text-gray: #5b6475;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(135deg, #eef6ff 0%, #e0f7fa 35%, #f7fffd 100%);
+
+  color: var(--dark-navy);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVBAR */
+.navbarPro {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 48px;
+  position: relative;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(232, 250, 252, 0.96),
+    rgba(255, 255, 255, 0.9),
+    rgba(219, 245, 249, 0.95)
+  );
+  border-bottom: 1px solid rgba(23, 183, 200, 0.35);
+  box-shadow: 0 8px 24px rgba(34, 56, 92, 0.12);
+}
+
+.navLeft {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+}
+
+.brandLogo {
+  height: 66px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(34, 56, 92, 0.16));
+}
+
+.navCenter {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.navCenter a {
+  color: #1f365c;
+  padding: 10px 17px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.navCenter a:hover {
+  color: var(--teal);
+  background: rgba(23, 183, 200, 0.12);
+}
+
+.activeLink {
+  color: white !important;
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  box-shadow: 0 8px 20px rgba(23, 183, 200, 0.3);
+}
+
+.navRight {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.navRight select {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 183, 200, 0.45);
+  font-weight: 800;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(34, 56, 92, 0.08);
+}
+
+/* HOME HERO */
+.heroPro {
+  width: calc(100% - 80px);
+  max-width: 1280px;
+  margin: 40px auto;
+  padding: 60px 40px;
+
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+
+  background: linear-gradient(135deg, #ffffff, #eefafa);
+  border-radius: 34px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dff7f5;
+  color: var(--teal);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.heroContent h1 {
+  font-size: clamp(40px, 4vw, 64px);
+  line-height: 1.1;
+  color: var(--navy);
+  margin: 0 0 22px;
+}
+
+.heroContent p {
+  font-size: 18px;
+  color: var(--text-gray);
+  max-width: 650px;
+}
+
+.heroActions,
+.buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(90deg, var(--teal), var(--cyan));
+  color: white;
+  border: none;
+  padding: 15px 26px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button.outline {
+  background: white;
+  color: var(--teal);
+  border: 2px solid var(--teal);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr));
+  gap: 18px;
+  margin-top: 45px;
+}
+
+.stats div,
+.coursePreview,
+.featureCard,
+.card,
+.formCard,
+.dashboardCard {
+  background: white;
+  border-radius: 26px;
+  box-shadow: 0 14px 35px rgba(34, 56, 92, 0.12);
+}
+
+.stats div {
+  padding: 20px;
+}
+
+.stats h3 {
+  margin: 0;
+  color: var(--teal);
+}
+
+.stats p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.coursePreview {
+  padding: 34px;
+  max-width: 430px;
+  margin-left: auto;
+}
+
+.previewHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.previewHeader span {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.previewHeader strong {
+  background: #e8f7ee;
+  color: var(--green);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.coursePreview h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.coursePreview p {
+  color: var(--text-gray);
+}
+
+.coursePreview ul {
+  padding-left: 0;
+  list-style: none;
+  line-height: 2;
+}
+
+.fullBtn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* COMMON SECTIONS */
+.section {
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 0;
+}
+
+.section h2 {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 35px;
+  color: var(--navy);
+}
+
+.featureGrid,
+.flowGrid,
+.dashboardGrid,
+.contentList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.featureCard,
+.card,
+.formCard,
+.dashboardCard {
+  padding: 30px;
+  margin-bottom: 25px;
+}
+
+.lightSection {
+  background: #eefafa;
+  border-radius: 32px;
+  margin-bottom: 60px;
+  padding: 50px 30px;
+}
+
+.flowItem {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flowItem span {
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.page,
+.dashboardPage {
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 0;
+  min-height: 70vh;
+}
+
+.formCard {
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  width: 100%;
+}
+
+/* DASHBOARD */
+.dashboardHeader {
+  background: linear-gradient(135deg, var(--navy), var(--cyan));
+  color: white;
+  padding: 40px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.dashboardHeader .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.dashboardHeader h1 {
+  margin: 10px 0;
+}
+
+.dashboardHeader p {
+  color: #e0f2fe;
+}
+
+.dashboardLayout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+.dashboardCard {
+  border-top: 5px solid var(--teal);
+}
+
+.dashboardCard span {
+  color: #64748b;
+}
+
+.bigText {
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--teal);
+}
+
+.graphBox,
+.graphCard {
+  overflow-x: auto;
+  min-height: 380px;
+}
+
+.taskList {
+  padding-left: 20px;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+.taskList li {
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 16px;
+}
+
+.dashboardLayout .card {
+  overflow: hidden;
+}
+
+.dashboardLayout .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboardLayout .buttons a,
+.dashboardLayout .buttons button {
+  width: 100%;
+}
+
+.certificateBox {
+  background: white;
+  border: 8px solid var(--teal);
+  padding: 50px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ADMIN */
+.adminPage {
+  width: calc(100% - 80px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 0;
+  min-height: 80vh;
+}
+
+.adminHeader {
+  background: linear-gradient(135deg, #12213a, #22385c);
+  color: white;
+  padding: 36px;
+  border-radius: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 18px 45px rgba(18, 33, 58, 0.25);
+}
+
+.adminBadge {
+  display: inline-block;
+  background: rgba(23, 183, 200, 0.18);
+  color: #7ee7f0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.adminHeader h1 {
+  margin: 0;
+  font-size: 42px;
+}
+
+.adminHeader p {
+  margin: 10px 0 0;
+  color: #dbeafe;
+  font-size: 16px;
+}
+
+.adminPrimaryBtn {
+  width: auto;
+  white-space: nowrap;
+}
+
+.adminStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.adminStatCard {
+  background: white;
+  padding: 32px;
+  border-radius: 26px;
+  border-top: 6px solid var(--teal);
+  box-shadow: 0 14px 35px rgba(34, 56, 92, 0.12);
+  transition: 0.3s ease;
+}
+
+.adminStatCard:hover {
+  transform: translateY(-5px);
+}
+
+.adminStatCard span {
+  color: #64748b;
+  font-weight: 800;
+}
+
+.adminStatCard h2 {
+  font-size: 48px;
+  margin: 18px 0 8px;
+  color: var(--teal);
+}
+
+.adminStatCard p {
+  color: #64748b;
+  margin: 0;
+}
+
+.adminContentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.adminFormCard,
+.adminInfoCard {
+  background: white;
+  padding: 32px;
+  border-radius: 26px;
+  box-shadow: 0 14px 35px rgba(34, 56, 92, 0.12);
+}
+
+.adminFormCard h2,
+.adminInfoCard h2 {
+  margin-top: 0;
+  color: var(--dark-navy);
+}
+
+.adminFormCard p {
+  color: #64748b;
+}
+
+.adminForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.adminForm input {
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  font-size: 15px;
+}
+
+.adminForm input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.12);
+}
+
+.adminForm button {
+  width: auto;
+  justify-self: start;
+}
+
+.adminInfoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outlineBtn {
+  background: white;
+  color: var(--teal);
+  border: 2px solid var(--teal);
+  width: 100%;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--dark-navy);
+  color: white;
+  text-align: center;
+  padding: 28px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .navbarPro {
+    padding: 14px 28px;
+    flex-wrap: wrap;
+  }
+
+  .navLeft,
+  .navRight {
+    flex: 1;
+  }
+
+  .navCenter {
+    order: 3;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .heroPro {
+    grid-template-columns: 1fr;
+    padding: 55px 30px;
+  }
+
+  .coursePreview {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .featureGrid,
+  .flowGrid,
+  .dashboardGrid,
+  .contentList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboardLayout,
+  .adminContentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .navbarPro {
+    padding: 16px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navLeft,
+  .navCenter,
+  .navRight {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brandLogo {
+    height: 58px;
+  }
+
+  .navCenter {
+    gap: 10px;
+  }
+
+  .navCenter a {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  .heroPro,
+  .section,
+  .page,
+  .dashboardPage,
+  .adminPage {
+    width: calc(100% - 32px);
+  }
+
+  .heroPro {
+    padding: 42px 20px;
+    text-align: center;
+  }
+
+  .heroContent h1 {
+    font-size: 36px;
+  }
+
+  .heroContent p {
+    font-size: 16px;
+  }
+
+  .heroActions,
+  .buttons {
+    justify-content: center;
+  }
+
+  .stats,
+  .featureGrid,
+  .flowGrid,
+  .dashboardGrid,
+  .contentList,
+  .adminStatsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .dashboardHeader,
+  .adminHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .adminHeader h1 {
+    font-size: 32px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .heroContent h1 {
+    font-size: 31px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .coursePreview,
+  .featureCard,
+  .card,
+  .formCard,
+  .dashboardCard,
+  .adminStatCard,
+  .adminFormCard,
+  .adminInfoCard {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .adminStatCard h2 {
+    font-size: 38px;
+  }
+}
